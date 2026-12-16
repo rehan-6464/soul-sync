@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soul Sync — Privacy-First AI Mental Health Companion</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">&#10022;</span>
+        <div>
+          <h1>Soul Sync</h1>
+          <p class="subtitle">Privacy-First AI Mental Health Companion</p>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="badge badge-privacy" title="All journal entries are encrypted locally using Web Crypto AES-GCM">
+          Client-Side AES-GCM Encrypted
+        </span>
+        <span class="badge badge-award">3rd Place · IDE Bootcamp</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <!-- Mood Check-in -->
+    <section class="card" aria-labelledby="mood-heading">
+      <div class="card-header">
+        <h2 id="mood-heading">Mood Check-In</h2>
+        <span class="card-tag">Local Tracker</span>
+      </div>
+      <p class="card-desc">How are you feeling right now? Select a mood to log your check-in.</p>
+      <div class="mood-grid" role="group" aria-label="Select your current mood">
+        <button type="button" class="mood-btn" data-mood="Calm">
+          <span class="mood-emoji" aria-hidden="true">&#127807;</span>
+          <span>Calm</span>
+        </button>
+        <button type="button" class="mood-btn" data-mood="Grateful">
+          <span class="mood-emoji" aria-hidden="true">&#10024;</span>
+          <span>Grateful</span>
+        </button>
+        <button type="button" class="mood-btn" data-mood="Anxious">
+          <span class="mood-emoji" aria-hidden="true">&#127788;</span>
+          <span>Anxious</span>
+        </button>
+        <button type="button" class="mood-btn" data-mood="Overwhelmed">
+          <span class="mood-emoji" aria-hidden="true">&#127754;</span>
+          <span>Overwhelmed</span>
+        </button>
+        <button type="button" class="mood-btn" data-mood="Low">
+          <span class="mood-emoji" aria-hidden="true">&#127769;</span>
+          <span>Low</span>
+        </button>
+      </div>
+      <div class="mood-history-wrap">
+        <div class="history-header">
+          <h3>Recent Check-Ins</h3>
+          <button type="button" id="clear-moods-btn" class="btn-ghost-sm">Clear</button>
+        </div>
+        <ul id="mood-history" class="mood-history" aria-live="polite"></ul>
+      </div>
+    </section>
+
+    <!-- Guided 4-7-8 Breathing Timer -->
+    <section class="card" aria-labelledby="breathing-heading">
+      <div class="card-header">
+        <h2 id="breathing-heading">Guided 4-7-8 Breathing</h2>
+        <span class="card-tag">Nervous System Reset</span>
+      </div>
+      <p class="card-desc">Inhale for 4s, hold for 7s, exhale slowly for 8s.</p>
+      <div class="breathing-stage">
+        <div id="breath-circle" class="breath-circle" data-phase="ready">
+          <span id="breath-phase" class="breath-phase">Ready</span>
+          <span id="breath-timer" class="breath-timer">4-7-8</span>
+        </div>
+      </div>
+      <div class="breathing-controls">
+        <button type="button" id="breath-start-btn" class="btn-primary">Start Session</button>
+        <button type="button" id="breath-reset-btn" class="btn-secondary">Reset</button>
+      </div>
+      <p id="breath-cycle-count" class="cycle-count">Completed cycles: 0</p>
+    </section>
+
+    <!-- Encrypted Journal -->
+    <section class="card card-wide" aria-labelledby="journal-heading">
+      <div class="card-header">
+        <h2 id="journal-heading">Encrypted Private Journal</h2>
+        <span id="vault-status" class="card-tag status-locked">Vault Locked</span>
+      </div>
+      <p class="card-desc">
+        Entries are encrypted in your browser with PBKDF2 + AES-GCM before saving to localStorage.
+      </p>
+
+      <div class="passphrase-bar">
+        <label for="passphrase-input" class="sr-only">Encryption Passphrase</label>
+        <input
+          type="password"
+          id="passphrase-input"
+          placeholder="Enter your secret passphrase to unlock or encrypt..."
+          autocomplete="off"
+        />
+        <button type="button" id="unlock-vault-btn" class="btn-secondary">Unlock Vault</button>
+        <button type="button" id="lock-vault-btn" class="btn-ghost" hidden>Lock</button>
+      </div>
+
+      <form id="journal-form" class="journal-form">
+        <label for="journal-entry" class="sr-only">Journal Entry</label>
+        <textarea
+          id="journal-entry"
+          rows="4"
+          placeholder="Write freely... your thoughts never leave this device unencrypted."
+          required
+        ></textarea>
+        <div class="journal-actions">
+          <span id="journal-feedback" class="feedback-msg" aria-live="polite"></span>
+          <button type="submit" class="btn-primary">Encrypt &amp; Save Entry</button>
+        </div>
+      </form>
+
+      <div class="entries-section">
+        <h3>Saved Encrypted Entries</h3>
+        <div id="journal-entries" class="entries-list" aria-live="polite">
+          <p class="empty-state">Enter your passphrase and click Unlock Vault to decrypt saved entries.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supportive AI Reflection -->
+    <section class="card card-wide" aria-labelledby="reflection-heading">
+      <div class="card-header">
+        <h2 id="reflection-heading">Supportive AI Reflection</h2>
+        <span class="card-tag">On-Device Companion</span>
+      </div>
+      <p class="card-desc">
+        Receive a gentle, context-aware reflection based on your current mood and journal thoughts.
+      </p>
+      <div id="reflection-output" class="reflection-box" aria-live="polite">
+        <p>Select a mood or save a journal entry to receive a supportive reflection prompt.</p>
+      </div>
+      <div class="reflection-actions">
+        <button type="button" id="new-prompt-btn" class="btn-secondary">Refresh Reflection Prompt</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Soul Sync · Zero-Knowledge Mental Wellness · Web Crypto API (PBKDF2 + AES-GCM)</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
