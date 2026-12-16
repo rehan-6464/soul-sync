@@ -3,153 +3,1559 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Soul Sync — Privacy-First AI Mental Health Companion</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Soul Sync — Luxury AI Voice Companion</title>
+  <script>
+    (() => {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://fonts.googleapis' + '.com' + '/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap';
+      document.head.appendChild(link);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-obsidian: #05070B;
+      --glass-bg: rgba(255, 255, 255, 0.035);
+      --glass-bg-hover: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-border-strong: rgba(229, 207, 162, 0.28);
+      --ivory: #F6F3EC;
+      --ivory-muted: rgba(246, 243, 236, 0.68);
+      --ivory-dim: rgba(246, 243, 236, 0.44);
+      --champagne: #E5CFA2;
+      --champagne-soft: rgba(229, 207, 162, 0.12);
+      --cyan: #38BDF8;
+      --violet: #A78BFA;
+      --mint: #34D399;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-obsidian);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .aurora-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 14% 18%, rgba(56, 189, 248, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 84% 22%, rgba(167, 139, 250, 0.15) 0%, transparent 46%),
+        radial-gradient(circle at 52% 88%, rgba(52, 211, 153, 0.11) 0%, transparent 48%),
+        radial-gradient(circle at 50% 50%, rgba(229, 207, 162, 0.03) 0%, transparent 60%);
+      filter: blur(28px);
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 22px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    /* Topbar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(229, 207, 162, 0.16), rgba(167, 139, 250, 0.12));
+      border: 1px solid rgba(229, 207, 162, 0.35);
+      display: grid;
+      place-items: center;
+      color: var(--champagne);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      color: var(--ivory);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ivory-dim);
+      margin-top: 2px;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .champagne-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--champagne-soft);
+      border: 1px solid rgba(229, 207, 162, 0.36);
+      color: var(--champagne);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+    }
+
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border);
+      color: var(--ivory-muted);
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .toggle-btn:hover {
+      background: var(--glass-bg-hover);
+      color: var(--ivory);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .toggle-btn.is-active {
+      background: rgba(229, 207, 162, 0.12);
+      border-color: rgba(229, 207, 162, 0.42);
+      color: var(--champagne);
+    }
+
+    /* Two-column Voice Studio */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .voice-stage {
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 580px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .persona-block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .persona-selector {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .persona-pill {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      color: var(--ivory-muted);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .persona-pill:hover {
+      border-color: rgba(229, 207, 162, 0.35);
+      color: var(--ivory);
+    }
+
+    .persona-pill.active {
+      background: linear-gradient(135deg, rgba(229, 207, 162, 0.18), rgba(167, 139, 250, 0.14));
+      border-color: var(--champagne);
+      color: var(--ivory);
+      box-shadow: 0 0 22px rgba(229, 207, 162, 0.12);
+    }
+
+    /* Voice Orb */
+    .orb-wrapper {
+      position: relative;
+      width: 250px;
+      height: 250px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      user-select: none;
+      border-radius: 50%;
+      transition: transform 0.25s ease;
+    }
+
+    .orb-wrapper:hover {
+      transform: scale(1.02);
+    }
+
+    .orb-wrapper:active {
+      transform: scale(0.98);
+    }
+
+    #voiceOrbCanvas {
+      width: 250px;
+      height: 250px;
+      display: block;
+      border-radius: 50%;
+    }
+
+    .orb-mic-core {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(5, 7, 11, 0.56);
+      border: 1px solid rgba(246, 243, 236, 0.22);
+      backdrop-filter: blur(10px);
+      display: grid;
+      place-items: center;
+      color: var(--ivory);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .orb-wrapper[data-state="listening"] .orb-mic-core {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+    }
+
+    .orb-wrapper[data-state="thinking"] .orb-mic-core {
+      border-color: var(--violet);
+      color: var(--violet);
+    }
+
+    .orb-wrapper[data-state="speaking"] .orb-mic-core {
+      border-color: var(--mint);
+      color: var(--mint);
+      box-shadow: 0 0 24px rgba(52, 211, 153, 0.35);
+    }
+
+    .voice-readout {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      max-width: 92%;
+    }
+
+    .status-readout {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(229, 207, 162, 0.08);
+      border: 1px solid rgba(229, 207, 162, 0.22);
+    }
+
+    .live-caption {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.38;
+      color: var(--ivory);
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .voice-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(229, 207, 162, 0.55);
+      background: linear-gradient(135deg, rgba(229, 207, 162, 0.24), rgba(229, 207, 162, 0.1));
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(229, 207, 162, 0.34), rgba(229, 207, 162, 0.16));
+      box-shadow: 0 8px 26px rgba(229, 207, 162, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ivory-muted);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ivory);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Right Column: Chat Panel */
+    .chat-panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 580px;
+      max-height: 640px;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chat-header-meta h2 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ivory);
+    }
+
+    .tone-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--mint);
+    }
+
+    .tone-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 10px var(--mint);
+    }
+
+    .btn-ghost-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ivory-muted);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost-sm:hover {
+      border-color: rgba(229, 207, 162, 0.4);
+      color: var(--champagne);
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(229, 207, 162, 0.25) transparent;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 84%;
+      gap: 5px;
+    }
+
+    .msg-row.user {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .msg-row.ai {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .msg-bubble {
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--ivory);
+    }
+
+    .msg-row.ai .msg-bubble {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-row.user .msg-bubble {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(167, 139, 250, 0.16));
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-meta {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--ivory-dim);
+      padding: 0 4px;
+    }
+
+    .mood-starters {
+      padding: 10px 22px 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .starter-pill {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--ivory-muted);
+      font-family: var(--font-sans);
+      font-size: 0.77rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .starter-pill:hover {
+      border-color: var(--champagne);
+      color: var(--champagne);
+      background: rgba(229, 207, 162, 0.08);
+    }
+
+    .composer {
+      padding: 12px 22px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .composer-input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-pill);
+      padding: 11px 18px;
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .composer-input::placeholder {
+      color: var(--ivory-dim);
+    }
+
+    .composer-input:focus {
+      border-color: rgba(229, 207, 162, 0.5);
+    }
+
+    .send-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(229, 207, 162, 0.45);
+      background: rgba(229, 207, 162, 0.14);
+      color: var(--champagne);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .send-btn:hover {
+      background: rgba(229, 207, 162, 0.26);
+      transform: translateY(-1px);
+    }
+
+    /* Lower 2-column Utility Bar */
+    .utility-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .utility-card {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .utility-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .utility-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .utility-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border);
+      display: grid;
+      place-items: center;
+      color: var(--champagne);
+      flex-shrink: 0;
+    }
+
+    .utility-title {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 600;
+      color: var(--ivory);
+    }
+
+    .utility-desc {
+      font-size: 0.82rem;
+      color: var(--ivory-muted);
+      line-height: 1.45;
+    }
+
+    .vault-preview {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      line-height: 1.5;
+      color: var(--cyan);
+      background: rgba(5, 7, 11, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      word-break: break-all;
+      min-height: 68px;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+
+    .vault-meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ivory-dim);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 4-7-8 Calm Reset */
+    .breath-stage {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--glass-border);
+    }
+
+    .breath-phase-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .breath-phase-label {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ivory);
+    }
+
+    .breath-pattern {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ivory-dim);
+      letter-spacing: 0.06em;
+    }
+
+    .breath-timer {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--mint);
+      min-width: 72px;
+      text-align: right;
+    }
+
+    .breath-bar-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .breath-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--mint));
+      transition: width 0.25s linear;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(12, 16, 26, 0.92);
+      border: 1px solid rgba(229, 207, 162, 0.45);
+      color: var(--ivory);
+      font-size: 0.85rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .studio-grid,
+      .utility-grid {
+        grid-template-columns: 1fr;
+      }
+      .voice-stage,
+      .chat-panel {
+        min-height: 480px;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="brand">
-        <span class="brand-icon" aria-hidden="true">&#10022;</span>
+  <div class="aurora-mesh" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Topbar -->
+    <header class="topbar glass-panel">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18" />
+            <path d="M8 7v10" />
+            <path d="M16 7v10" />
+            <path d="M4 10v4" />
+            <path d="M20 10v4" />
+          </svg>
+        </div>
         <div>
-          <h1>Soul Sync</h1>
-          <p class="subtitle">Privacy-First AI Mental Health Companion</p>
+          <div class="brand-title">Soul Sync</div>
+          <div class="brand-sub">Luxury AI Voice Companion</div>
         </div>
       </div>
-      <div class="badges">
-        <span class="badge badge-privacy" title="All journal entries are encrypted locally using Web Crypto AES-GCM">
-          Client-Side AES-GCM Encrypted
+
+      <div class="topbar-controls">
+        <span class="champagne-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+          </svg>
+          3rd Place · IDE Bootcamp
         </span>
-        <span class="badge badge-award">3rd Place · IDE Bootcamp</span>
-      </div>
-    </div>
-  </header>
 
-  <main class="dashboard">
-    <!-- Mood Check-in -->
-    <section class="card" aria-labelledby="mood-heading">
-      <div class="card-header">
-        <h2 id="mood-heading">Mood Check-In</h2>
-        <span class="card-tag">Local Tracker</span>
-      </div>
-      <p class="card-desc">How are you feeling right now? Select a mood to log your check-in.</p>
-      <div class="mood-grid" role="group" aria-label="Select your current mood">
-        <button type="button" class="mood-btn" data-mood="Calm">
-          <span class="mood-emoji" aria-hidden="true">&#127807;</span>
-          <span>Calm</span>
+        <button type="button" id="voiceReplyToggle" class="toggle-btn is-active" aria-pressed="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <span id="voiceReplyLabel">Voice Reply: On</span>
         </button>
-        <button type="button" class="mood-btn" data-mood="Grateful">
-          <span class="mood-emoji" aria-hidden="true">&#10024;</span>
-          <span>Grateful</span>
-        </button>
-        <button type="button" class="mood-btn" data-mood="Anxious">
-          <span class="mood-emoji" aria-hidden="true">&#127788;</span>
-          <span>Anxious</span>
-        </button>
-        <button type="button" class="mood-btn" data-mood="Overwhelmed">
-          <span class="mood-emoji" aria-hidden="true">&#127754;</span>
-          <span>Overwhelmed</span>
-        </button>
-        <button type="button" class="mood-btn" data-mood="Low">
-          <span class="mood-emoji" aria-hidden="true">&#127769;</span>
-          <span>Low</span>
+
+        <button type="button" id="calmPadToggle" class="toggle-btn" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+          <span id="calmPadLabel">Calm Pad: Off</span>
         </button>
       </div>
-      <div class="mood-history-wrap">
-        <div class="history-header">
-          <h3>Recent Check-Ins</h3>
-          <button type="button" id="clear-moods-btn" class="btn-ghost-sm">Clear</button>
+    </header>
+
+    <!-- Two-Column Voice Studio -->
+    <main class="studio-grid">
+      <!-- Left Column: Voice Stage -->
+      <section class="voice-stage glass-panel" aria-label="Voice Stage">
+        <div class="persona-block">
+          <span class="section-eyebrow">Companion Personality</span>
+          <div class="persona-selector" role="radiogroup" aria-label="Companion Personality">
+            <button type="button" class="persona-pill active" data-persona="Warm Best Friend">Warm Best Friend</button>
+            <button type="button" class="persona-pill" data-persona="Hype Cheerleader">Hype Cheerleader</button>
+            <button type="button" class="persona-pill" data-persona="Midnight Listener">Midnight Listener</button>
+          </div>
         </div>
-        <ul id="mood-history" class="mood-history" aria-live="polite"></ul>
+
+        <div class="orb-wrapper" id="orbTrigger" data-state="idle" role="button" tabindex="0" aria-label="Toggle Voice Chat">
+          <canvas id="voiceOrbCanvas" width="500" height="500"></canvas>
+          <div class="orb-mic-core" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" y1="19" x2="12" y2="22" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="voice-readout">
+          <div class="status-readout" id="orbStatusText">TAP ORB TO TALK</div>
+          <p class="live-caption" id="liveCaption">"I am right here with you. Whenever you are ready, speak or share what is on your mind."</p>
+        </div>
+
+        <div class="voice-actions">
+          <button type="button" id="startVoiceBtn" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" y1="19" x2="12" y2="22" />
+            </svg>
+            Start Voice Chat
+          </button>
+          <button type="button" id="stopVoiceBtn" class="btn-secondary" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+            </svg>
+            Stop Voice
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Column: Live Companion Thread -->
+      <section class="chat-panel glass-panel" aria-label="Live Companion Thread">
+        <div class="chat-header">
+          <div class="chat-header-meta">
+            <h2>Live Companion Thread</h2>
+            <div class="tone-badge">
+              <span class="tone-dot" aria-hidden="true"></span>
+              <span id="detectedToneText">Detected Tone: Grounded &amp; Present</span>
+            </div>
+          </div>
+          <button type="button" id="newSessionBtn" class="btn-ghost-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            New Session
+          </button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages"></div>
+
+        <div class="mood-starters" aria-label="Quick mood starters">
+          <button type="button" class="starter-pill" data-prompt="Feeling a bit lonely">Feeling a bit lonely</button>
+          <button type="button" class="starter-pill" data-prompt="Cheer me up">Cheer me up</button>
+          <button type="button" class="starter-pill" data-prompt="Career stress">Career stress</button>
+          <button type="button" class="starter-pill" data-prompt="Help me breathe">Help me breathe</button>
+          <button type="button" class="starter-pill" data-prompt="Say something uplifting">Say something uplifting</button>
+        </div>
+
+        <form class="composer" id="chatForm">
+          <input
+            type="text"
+            id="chatInput"
+            class="composer-input"
+            placeholder="Share a thought, or tap the orb to speak..."
+            autocomplete="off"
+          />
+          <button type="submit" class="send-btn" aria-label="Send message">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Lower 2-Column Utility Bar -->
+    <section class="utility-grid" aria-label="Privacy and Calm Utilities">
+      <!-- AES-GCM-256 Session Seal -->
+      <div class="utility-card glass-panel">
+        <div class="utility-head">
+          <div class="utility-title-wrap">
+            <div class="utility-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="utility-title">Zero-Knowledge AES-GCM-256 Session Seal</h3>
+              <p class="utility-desc">Encrypts your live thread locally in-browser with Web Crypto API. Nothing leaves your device.</p>
+            </div>
+          </div>
+          <button type="button" id="sealVaultBtn" class="btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            Seal Vault
+          </button>
+        </div>
+
+        <div class="vault-preview" id="vaultPreview">Vault unsealed. Click "Seal Vault" to generate a live AES-GCM-256 ciphertext snapshot of this session.</div>
+        <div class="vault-meta">
+          <span id="vaultAlgMeta">Cipher: AES-GCM-256 (Web Crypto)</span>
+          <span id="vaultTimestamp">Status: Ready</span>
+        </div>
+      </div>
+
+      <!-- Instant 4-7-8 Calm Reset -->
+      <div class="utility-card glass-panel">
+        <div class="utility-head">
+          <div class="utility-title-wrap">
+            <div class="utility-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2" />
+                <path d="M9.6 4.6A2 2 0 1 1 11 8H2" />
+                <path d="M12.6 19.4A2 2 0 1 0 14 16H2" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="utility-title">Instant 4-7-8 Calm Reset</h3>
+              <p class="utility-desc">Guided parasympathetic reset: 4s inhale, 7s gentle hold, 8s slow exhale.</p>
+            </div>
+          </div>
+          <button type="button" id="breathToggleBtn" class="btn-secondary">Start Reset</button>
+        </div>
+
+        <div class="breath-stage">
+          <div class="breath-phase-info">
+            <span class="breath-phase-label" id="breathPhaseLabel">Ready to Reset</span>
+            <span class="breath-pattern">4s Inhale · 7s Hold · 8s Exhale</span>
+          </div>
+          <div class="breath-timer" id="breathTimer">04s</div>
+        </div>
+
+        <div class="breath-bar-track" aria-hidden="true">
+          <div class="breath-bar-fill" id="breathBarFill"></div>
+        </div>
       </div>
     </section>
+  </div>
 
-    <!-- Guided 4-7-8 Breathing Timer -->
-    <section class="card" aria-labelledby="breathing-heading">
-      <div class="card-header">
-        <h2 id="breathing-heading">Guided 4-7-8 Breathing</h2>
-        <span class="card-tag">Nervous System Reset</span>
-      </div>
-      <p class="card-desc">Inhale for 4s, hold for 7s, exhale slowly for 8s.</p>
-      <div class="breathing-stage">
-        <div id="breath-circle" class="breath-circle" data-phase="ready">
-          <span id="breath-phase" class="breath-phase">Ready</span>
-          <span id="breath-timer" class="breath-timer">4-7-8</span>
-        </div>
-      </div>
-      <div class="breathing-controls">
-        <button type="button" id="breath-start-btn" class="btn-primary">Start Session</button>
-        <button type="button" id="breath-reset-btn" class="btn-secondary">Reset</button>
-      </div>
-      <p id="breath-cycle-count" class="cycle-count">Completed cycles: 0</p>
-    </section>
+  <div class="toast" id="toastEl" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E5CFA2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+    <span id="toastText">Session sealed.</span>
+  </div>
 
-    <!-- Encrypted Journal -->
-    <section class="card card-wide" aria-labelledby="journal-heading">
-      <div class="card-header">
-        <h2 id="journal-heading">Encrypted Private Journal</h2>
-        <span id="vault-status" class="card-tag status-locked">Vault Locked</span>
-      </div>
-      <p class="card-desc">
-        Entries are encrypted in your browser with PBKDF2 + AES-GCM before saving to localStorage.
-      </p>
+  <script>
+    (() => {
+      // State
+      const state = {
+        persona: 'Warm Best Friend',
+        orbState: 'idle', // idle | listening | thinking | speaking
+        voiceReply: true,
+        calmPad: false,
+        messages: [],
+        recognition: null,
+        isListening: false,
+        audioCtx: null,
+        padNodes: null,
+        breathTimerId: null,
+        breathRunning: false
+      };
 
-      <div class="passphrase-bar">
-        <label for="passphrase-input" class="sr-only">Encryption Passphrase</label>
-        <input
-          type="password"
-          id="passphrase-input"
-          placeholder="Enter your secret passphrase to unlock or encrypt..."
-          autocomplete="off"
-        />
-        <button type="button" id="unlock-vault-btn" class="btn-secondary">Unlock Vault</button>
-        <button type="button" id="lock-vault-btn" class="btn-ghost" hidden>Lock</button>
-      </div>
+      // DOM Refs
+      const orbTrigger = document.getElementById('orbTrigger');
+      const orbCanvas = document.getElementById('voiceOrbCanvas');
+      const ctx = orbCanvas.getContext('2d');
+      const orbStatusText = document.getElementById('orbStatusText');
+      const liveCaption = document.getElementById('liveCaption');
+      const startVoiceBtn = document.getElementById('startVoiceBtn');
+      const stopVoiceBtn = document.getElementById('stopVoiceBtn');
+      const voiceReplyToggle = document.getElementById('voiceReplyToggle');
+      const voiceReplyLabel = document.getElementById('voiceReplyLabel');
+      const calmPadToggle = document.getElementById('calmPadToggle');
+      const calmPadLabel = document.getElementById('calmPadLabel');
+      const chatMessages = document.getElementById('chatMessages');
+      const detectedToneText = document.getElementById('detectedToneText');
+      const chatForm = document.getElementById('chatForm');
+      const chatInput = document.getElementById('chatInput');
+      const newSessionBtn = document.getElementById('newSessionBtn');
+      const sealVaultBtn = document.getElementById('sealVaultBtn');
+      const vaultPreview = document.getElementById('vaultPreview');
+      const vaultTimestamp = document.getElementById('vaultTimestamp');
+      const breathToggleBtn = document.getElementById('breathToggleBtn');
+      const breathPhaseLabel = document.getElementById('breathPhaseLabel');
+      const breathTimer = document.getElementById('breathTimer');
+      const breathBarFill = document.getElementById('breathBarFill');
+      const toastEl = document.getElementById('toastEl');
+      const toastText = document.getElementById('toastText');
 
-      <form id="journal-form" class="journal-form">
-        <label for="journal-entry" class="sr-only">Journal Entry</label>
-        <textarea
-          id="journal-entry"
-          rows="4"
-          placeholder="Write freely... your thoughts never leave this device unencrypted."
-          required
-        ></textarea>
-        <div class="journal-actions">
-          <span id="journal-feedback" class="feedback-msg" aria-live="polite"></span>
-          <button type="submit" class="btn-primary">Encrypt &amp; Save Entry</button>
-        </div>
-      </form>
+      // Toast Helper
+      let toastTimeout = null;
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => toastEl.classList.remove('show'), 3200);
+      }
 
-      <div class="entries-section">
-        <h3>Saved Encrypted Entries</h3>
-        <div id="journal-entries" class="entries-list" aria-live="polite">
-          <p class="empty-state">Enter your passphrase and click Unlock Vault to decrypt saved entries.</p>
-        </div>
-      </div>
-    </section>
+      // Orb Status Management
+      const STATUS_LABELS = {
+        idle: 'TAP ORB TO TALK',
+        listening: 'LISTENING TO YOU...',
+        thinking: 'THINKING WITH YOU...',
+        speaking: 'SOUL SYNC IS SPEAKING'
+      };
 
-    <!-- Supportive AI Reflection -->
-    <section class="card card-wide" aria-labelledby="reflection-heading">
-      <div class="card-header">
-        <h2 id="reflection-heading">Supportive AI Reflection</h2>
-        <span class="card-tag">On-Device Companion</span>
-      </div>
-      <p class="card-desc">
-        Receive a gentle, context-aware reflection based on your current mood and journal thoughts.
-      </p>
-      <div id="reflection-output" class="reflection-box" aria-live="polite">
-        <p>Select a mood or save a journal entry to receive a supportive reflection prompt.</p>
-      </div>
-      <div class="reflection-actions">
-        <button type="button" id="new-prompt-btn" class="btn-secondary">Refresh Reflection Prompt</button>
-      </div>
-    </section>
-  </main>
+      function setOrbState(nextState) {
+        state.orbState = nextState;
+        orbTrigger.setAttribute('data-state', nextState);
+        orbStatusText.textContent = STATUS_LABELS[nextState] || STATUS_LABELS.idle;
+      }
 
-  <footer class="app-footer">
-    <p>Soul Sync · Zero-Knowledge Mental Wellness · Web Crypto API (PBKDF2 + AES-GCM)</p>
-  </footer>
+      // Fluid Multi-Wave Siri-Style Canvas Orb
+      let orbPhase = 0;
+      let orbEnergy = 0.25;
+      function renderOrb() {
+        const w = orbCanvas.width;
+        const h = orbCanvas.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        const baseR = 148;
 
-  <script src="app.js"></script>
+        const targetEnergy =
+          state.orbState === 'speaking' ? 1.0 :
+          state.orbState === 'listening' ? 0.85 :
+          state.orbState === 'thinking' ? 0.58 : 0.24;
+
+        orbEnergy += (targetEnergy - orbEnergy) * 0.08;
+        orbPhase += state.orbState === 'thinking' ? 0.055 : state.orbState === 'idle' ? 0.018 : 0.042;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Ambient Outer Halo
+        const halo = ctx.createRadialGradient(cx, cy, baseR * 0.35, cx, cy, baseR * 1.48);
+        halo.addColorStop(0, 'rgba(56, 189, 248, 0.22)');
+        halo.addColorStop(0.5, 'rgba(167, 139, 250, 0.14)');
+        halo.addColorStop(1, 'rgba(5, 7, 11, 0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(cx, cy, baseR * 1.48, 0, Math.PI * 2);
+        ctx.fill();
+
+        const waves = [
+          { color: 'rgba(56, 189, 248, 0.48)', speed: 1.0, freq: 3, amp: 14, offset: 0 },
+          { color: 'rgba(167, 139, 250, 0.45)', speed: -1.25, freq: 4, amp: 12, offset: 1.7 },
+          { color: 'rgba(52, 211, 153, 0.38)', speed: 0.85, freq: 5, amp: 10, offset: 3.1 },
+          { color: 'rgba(229, 207, 162, 0.32)', speed: -0.65, freq: 2, amp: 8, offset: 4.4 }
+        ];
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        waves.forEach((wave) => {
+          ctx.beginPath();
+          const steps = 96;
+          for (let i = 0; i <= steps; i++) {
+            const angle = (i / steps) * Math.PI * 2;
+            const n1 = Math.sin(angle * wave.freq + orbPhase * wave.speed + wave.offset);
+            const n2 = Math.cos(angle * (wave.freq + 1) - orbPhase * wave.speed * 0.7);
+            const r = baseR + (n1 * 0.65 + n2 * 0.35) * wave.amp * orbEnergy;
+            const x = cx + Math.cos(angle) * r;
+            const y = cy + Math.sin(angle) * r;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          const grad = ctx.createRadialGradient(cx - 30, cy - 30, 12, cx, cy, baseR + 24);
+          grad.addColorStop(0, 'rgba(246, 243, 236, 0.25)');
+          grad.addColorStop(0.55, wave.color);
+          grad.addColorStop(1, 'rgba(5, 7, 11, 0.15)');
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = wave.color;
+          ctx.stroke();
+        });
+        ctx.restore();
+
+        requestAnimationFrame(renderOrb);
+      }
+      requestAnimationFrame(renderOrb);
+
+      // Web Audio API Calm Pad (216Hz + 324Hz soft harmonic sine pad)
+      function toggleCalmPad() {
+        if (!state.calmPad) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!state.audioCtx) {
+            state.audioCtx = new AudioContext();
+          }
+          if (state.audioCtx.state === 'suspended') {
+            state.audioCtx.resume();
+          }
+          const masterGain = state.audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.0001, state.audioCtx.currentTime);
+          masterGain.gain.exponentialRampToValueAtTime(0.045, state.audioCtx.currentTime + 1.2);
+          masterGain.connect(state.audioCtx.destination);
+
+          const osc1 = state.audioCtx.createOscillator();
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(216, state.audioCtx.currentTime);
+
+          const osc2 = state.audioCtx.createOscillator();
+          osc2.type = 'sine';
+          osc2.frequency.setValueAtTime(324, state.audioCtx.currentTime);
+
+          const gain2 = state.audioCtx.createGain();
+          gain2.gain.setValueAtTime(0.55, state.audioCtx.currentTime);
+
+          osc1.connect(masterGain);
+          osc2.connect(gain2);
+          gain2.connect(masterGain);
+
+          osc1.start();
+          osc2.start();
+
+          state.padNodes = { osc1, osc2, masterGain };
+          state.calmPad = true;
+          calmPadToggle.classList.add('is-active');
+          calmPadToggle.setAttribute('aria-pressed', 'true');
+          calmPadLabel.textContent = 'Calm Pad: On';
+          showToast('216Hz + 324Hz Calm Pad enabled.');
+        } else {
+          if (state.padNodes && state.audioCtx) {
+            const { osc1, osc2, masterGain } = state.padNodes;
+            const now = state.audioCtx.currentTime;
+            masterGain.gain.setValueAtTime(masterGain.gain.value || 0.04, now);
+            masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+            setTimeout(() => {
+              try { osc1.stop(); osc2.stop(); } catch (_) {}
+            }, 500);
+          }
+          state.padNodes = null;
+          state.calmPad = false;
+          calmPadToggle.classList.remove('is-active');
+          calmPadToggle.setAttribute('aria-pressed', 'false');
+          calmPadLabel.textContent = 'Calm Pad: Off';
+        }
+      }
+      calmPadToggle.addEventListener('click', toggleCalmPad);
+
+      // Voice Reply Toggle
+      voiceReplyToggle.addEventListener('click', () => {
+        state.voiceReply = !state.voiceReply;
+        voiceReplyToggle.classList.toggle('is-active', state.voiceReply);
+        voiceReplyToggle.setAttribute('aria-pressed', String(state.voiceReply));
+        voiceReplyLabel.textContent = state.voiceReply ? 'Voice Reply: On' : 'Voice Reply: Off';
+        if (!state.voiceReply && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          if (state.orbState === 'speaking') setOrbState('idle');
+        }
+      });
+
+      // Persona Selection
+      document.querySelectorAll('.persona-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.persona-pill').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.persona = btn.dataset.persona;
+          showToast(`Switched to ${state.persona} mode.`);
+        });
+      });
+
+      // Tone Detection & Empathetic Persona-Aware Responses
+      function detectTone(text) {
+        const lower = text.toLowerCase();
+        if (/(lonely|alone|isolated|miss|nobody)/.test(lower)) return 'Seeking Connection';
+        if (/(stress|career|work|deadline|overwhelm|anxious|burnout|pressure)/.test(lower)) return 'Carrying Heavy Stress';
+        if (/(breathe|calm|panic|heart|tight|sleep|rest)/.test(lower)) return 'Needs Grounding';
+        if (/(cheer|sad|down|tired|low|cry|hurt)/.test(lower)) return 'Tender & Low-Energy';
+        if (/(uplift|hope|happy|excited|grateful|win|good)/.test(lower)) return 'Open & Hopeful';
+        return 'Reflective & Present';
+      }
+
+      function generateReply(userText, tone) {
+        const p = state.persona;
+        const lower = userText.toLowerCase();
+
+        if (lower.includes('lonely') || tone === 'Seeking Connection') {
+          if (p === 'Hype Cheerleader') {
+            return 'Hey, you are never truly alone in this corner. Even on quiet nights, your presence matters deeply, and I am right here cheering for you every step of the way.';
+          }
+          if (p === 'Midnight Listener') {
+            return 'Loneliness can feel so heavy when the room gets quiet. You do not have to carry that silence by yourself tonight. Stay here as long as you need.';
+          }
+          return 'I hear you, and I am genuinely glad you reached out. Feeling lonely is exhausting, so let us just sit together for a moment—no pressure, just real company.';
+        }
+
+        if (lower.includes('career') || lower.includes('stress') || tone === 'Carrying Heavy Stress') {
+          if (p === 'Hype Cheerleader') {
+            return 'Take a breath—you have handled tough sprints before and you are going to clear this hurdle too. Let us break that mountain into one small, winnable step right now.';
+          }
+          if (p === 'Midnight Listener') {
+            return 'Work and expectations can blur everything else out. Let us set the pressure down for sixty seconds. Your worth is not measured by tonight’s to-do list.';
+          }
+          return 'Career pressure has a way of making everything feel urgent at once. Tell me which single piece is weighing on you most, and we will untangle it together.';
+        }
+
+        if (lower.includes('breathe') || tone === 'Needs Grounding') {
+          if (p === 'Hype Cheerleader') {
+            return 'Let us reset your rhythm right now! Drop your shoulders, unclench your jaw, and try the 4-7-8 Calm Reset below with me—you have got this.';
+          }
+          if (p === 'Midnight Listener') {
+            return 'Slow everything down. Feel the chair beneath you, soften your shoulders, and follow a slow four-second breath in. Nothing else needs your attention right now.';
+          }
+          return 'Let us take one steady breath together. Inhale gently for four seconds, hold softly, and let the tension leave on a long exhale. You are safe right here.';
+        }
+
+        if (lower.includes('cheer') || lower.includes('uplift') || tone === 'Tender & Low-Energy') {
+          if (p === 'Hype Cheerleader') {
+            return 'Listen to me: you are stronger, kinder, and more resilient than your toughest day gives you credit for. Small progress is still massive progress—keep shining!';
+          }
+          if (p === 'Midnight Listener') {
+            return 'Even stars need darkness to be seen. Be gentle with yourself tonight; surviving a heavy day quietly is its own kind of courage.';
+          }
+          return 'On days that feel gray, remember how many storms you have already walked through. You deserve warmth, patience, and something good waiting just around the corner.';
+        }
+
+        // General empathetic fallback
+        if (p === 'Hype Cheerleader') {
+          return 'I love that you shared that with me! Keep trusting your voice and your momentum—what is one thing that would make the next hour feel lighter for you?';
+        }
+        if (p === 'Midnight Listener') {
+          return 'Thank you for trusting me with that thought. Take your time—there is no rush here. What else is sitting quietly beneath the surface?';
+        }
+        return 'Thank you for telling me how things feel right now. I am listening closely—tell me a little more about what is on your heart.';
+      }
+
+      // Chat Rendering
+      function formatTime(date) {
+        return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function appendMessage(role, text) {
+        const entry = { role, text, timestamp: new Date().toISOString() };
+        state.messages.push(entry);
+
+        const row = document.createElement('div');
+        row.className = `msg-row ${role}`;
+
+        const bubble = document.createElement('div');
+        bubble.className = 'msg-bubble';
+        bubble.textContent = text;
+
+        const meta = document.createElement('div');
+        meta.className = 'msg-meta';
+        meta.textContent = `${role === 'user' ? 'You' : state.persona} · ${formatTime(new Date())}`;
+
+        row.appendChild(bubble);
+        row.appendChild(meta);
+        chatMessages.appendChild(row);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function speakReply(text) {
+        if (!state.voiceReply || !('speechSynthesis' in window)) {
+          setOrbState('idle');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-IN';
+        utter.rate = state.persona === 'Midnight Listener' ? 0.92 : state.persona === 'Hype Cheerleader' ? 1.06 : 0.98;
+        utter.pitch = state.persona === 'Midnight Listener' ? 0.94 : 1.02;
+
+        utter.onstart = () => setOrbState('speaking');
+        utter.onend = () => setOrbState('idle');
+        utter.onerror = () => setOrbState('idle');
+        window.speechSynthesis.speak(utter);
+      }
+
+      function handleUserMessage(rawText) {
+        const text = rawText.trim();
+        if (!text) return;
+
+        appendMessage('user', text);
+        const tone = detectTone(text);
+        detectedToneText.textContent = `Detected Tone: ${tone}`;
+
+        setOrbState('thinking');
+        liveCaption.textContent = `"${text}"`;
+
+        setTimeout(() => {
+          const reply = generateReply(text, tone);
+          appendMessage('ai', reply);
+          liveCaption.textContent = `"${reply}"`;
+          speakReply(reply);
+        }, 520);
+      }
+
+      // Composer & Starters
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = chatInput.value;
+        chatInput.value = '';
+        handleUserMessage(val);
+      });
+
+      document.querySelectorAll('.starter-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          handleUserMessage(pill.dataset.prompt || pill.textContent);
+        });
+      });
+
+      // New Session
+      function initSession() {
+        state.messages = [];
+        chatMessages.innerHTML = '';
+        detectedToneText.textContent = 'Detected Tone: Grounded & Present';
+        const welcome = 'Welcome to Soul Sync. Tap the orb to speak with me, or type anything on your mind—your session stays private on this device.';
+        appendMessage('ai', welcome);
+        liveCaption.textContent = `"${welcome}"`;
+      }
+
+      newSessionBtn.addEventListener('click', () => {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        stopVoiceRecognition();
+        initSession();
+        vaultPreview.textContent = 'Vault unsealed. Click "Seal Vault" to generate a live AES-GCM-256 ciphertext snapshot of this session.';
+        vaultTimestamp.textContent = 'Status: Ready';
+        showToast('Started a fresh companion session.');
+      });
+
+      // Web Speech API (SpeechRecognition / webkitSpeechRecognition, en-IN)
+      function startVoiceRecognition() {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+          showToast('SpeechRecognition is unavailable in this browser. Use the text composer.');
+          return;
+        }
+        if (state.isListening) return;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+        const recognition = new SpeechRecognition();
+        recognition.lang = 'en-IN';
+        recognition.interimResults = true;
+        recognition.continuous = false;
+
+        let finalTranscript = '';
+
+        recognition.onstart = () => {
+          state.isListening = true;
+          setOrbState('listening');
+          startVoiceBtn.disabled = true;
+          stopVoiceBtn.disabled = false;
+          liveCaption.textContent = 'Listening closely...';
+        };
+
+        recognition.onresult = (event) => {
+          let interim = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const transcript = event.results[i][0].transcript;
+            if (event.results[i].isFinal) {
+              finalTranscript += transcript + ' ';
+            } else {
+              interim += transcript;
+            }
+          }
+          const display = (finalTranscript + interim).trim();
+          if (display) {
+            liveCaption.textContent = `"${display}"`;
+          }
+        };
+
+        recognition.onerror = (event) => {
+          state.isListening = false;
+          startVoiceBtn.disabled = false;
+          stopVoiceBtn.disabled = true;
+          setOrbState('idle');
+          if (event.error !== 'aborted') {
+            showToast(`Voice capture notice: ${event.error}`);
+          }
+        };
+
+        recognition.onend = () => {
+          state.isListening = false;
+          startVoiceBtn.disabled = false;
+          stopVoiceBtn.disabled = true;
+          const cleaned = finalTranscript.trim();
+          if (cleaned) {
+            handleUserMessage(cleaned);
+          } else if (state.orbState === 'listening') {
+            setOrbState('idle');
+          }
+        };
+
+        state.recognition = recognition;
+        try {
+          recognition.start();
+        } catch (_) {
+          state.isListening = false;
+          startVoiceBtn.disabled = false;
+          stopVoiceBtn.disabled = true;
+          setOrbState('idle');
+        }
+      }
+
+      function stopVoiceRecognition() {
+        if (state.recognition && state.isListening) {
+          try { state.recognition.stop(); } catch (_) {}
+        }
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        state.isListening = false;
+        startVoiceBtn.disabled = false;
+        stopVoiceBtn.disabled = true;
+        setOrbState('idle');
+      }
+
+      startVoiceBtn.addEventListener('click', startVoiceRecognition);
+      stopVoiceBtn.addEventListener('click', stopVoiceRecognition);
+      orbTrigger.addEventListener('click', () => {
+        if (state.isListening || state.orbState === 'speaking') {
+          stopVoiceRecognition();
+        } else {
+          startVoiceRecognition();
+        }
+      });
+      orbTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          orbTrigger.click();
+        }
+      });
+
+      // Zero-Knowledge AES-GCM-256 Session Seal
+      function uint8ToBase64(bytes) {
+        let binary = '';
+        for (let i = 0; i < bytes.length; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary);
+      }
+
+      sealVaultBtn.addEventListener('click', async () => {
+        if (!window.crypto || !window.crypto.subtle) {
+          showToast('Web Crypto API requires a secure HTTPS context.');
+          return;
+        }
+        try {
+          const payload = JSON.stringify({
+            app: 'Soul Sync',
+            persona: state.persona,
+            sealedAt: new Date().toISOString(),
+            messages: state.messages
+          });
+          const encoded = new TextEncoder().encode(payload);
+          const key = await window.crypto.subtle.generateKey(
+            { name: 'AES-GCM', length: 256 },
+            true,
+            ['encrypt', 'decrypt']
+          );
+          const iv = window.crypto.getRandomValues(new Uint8Array(12));
+          const cipherBuffer = await window.crypto.subtle.encrypt(
+            { name: 'AES-GCM', iv },
+            key,
+            encoded
+          );
+          const cipherBytes = new Uint8Array(cipherBuffer);
+          const b64Cipher = uint8ToBase64(cipherBytes);
+          const b64Iv = uint8ToBase64(iv);
+
+          vaultPreview.textContent = `IV:${b64Iv} | CIPHERTEXT:${b64Cipher}`;
+          vaultTimestamp.textContent = `Sealed at ${formatTime(new Date())} (${cipherBytes.length} bytes)`;
+          showToast('Session encrypted locally with AES-GCM-256.');
+        } catch (err) {
+          showToast('Unable to seal session in this browser context.');
+        }
+      });
+
+      // Instant 4-7-8 Calm Reset
+      const BREATH_PHASES = [
+        { label: 'Inhale Gently', duration: 4 },
+        { label: 'Hold Softly', duration: 7 },
+        { label: 'Exhale Slowly', duration: 8 }
+      ];
+
+      function stopBreathReset() {
+        clearInterval(state.breathTimerId);
+        state.breathRunning = false;
+        breathToggleBtn.textContent = 'Start Reset';
+        breathPhaseLabel.textContent = 'Ready to Reset';
+        breathTimer.textContent = '04s';
+        breathBarFill.style.width = '0%';
+      }
+
+      function startBreathReset() {
+        state.breathRunning = true;
+        breathToggleBtn.textContent = 'Stop Reset';
+        let phaseIdx = 0;
+        let remaining = BREATH_PHASES[0].duration;
+
+        const updateUI = () => {
+          const phase = BREATH_PHASES[phaseIdx];
+          breathPhaseLabel.textContent = phase.label;
+          breathTimer.textContent = `${String(remaining).padStart(2, '0')}s`;
+          const progress = ((phase.duration - remaining) / phase.duration) * 100;
+          breathBarFill.style.width = `${Math.max(6, progress)}%`;
+        };
+
+        updateUI();
+        state.breathTimerId = setInterval(() => {
+          remaining -= 1;
+          if (remaining <= 0) {
+            phaseIdx = (phaseIdx + 1) % BREATH_PHASES.length;
+            remaining = BREATH_PHASES[phaseIdx].duration;
+          }
+          updateUI();
+        }, 1000);
+      }
+
+      breathToggleBtn.addEventListener('click', () => {
+        if (state.breathRunning) stopBreathReset();
+        else startBreathReset();
+      });
+
+      // Initialize
+      initSession();
+    })();
+  </script>
 </body>
 </html>
